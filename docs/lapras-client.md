@@ -2,7 +2,7 @@
 
 This repo provides a custom old Steam client (for Houndstrike, a CS:GO/Steam revival project) as a Nix package and NixOS module.
 
-The package downloads and patches the client with `lapraspbs`, then runs it inside the same multi-arch FHS environment that `programs.steam` uses.
+The package downloads and patches the client with `lapraspbs`, then runs it inside the same multi-arch FHS environment that `programs.steam` uses. The client uses its own isolated `steam_home` inside its data directory, so it does not touch `~/.steam`.
 
 It only works on `x86_64-linux`. The package is unfree, so you need to allow unfree packages.
 
@@ -67,9 +67,3 @@ To use the package from the overlay:
 nixpkgs.overlays = [ inputs.nix-additional.overlays.lapras-client ];
 # pkgs.lapras-client
 ```
-
-## Notes
-
-- The client uses its own isolated `steam_home` inside the data directory, so it does not touch `~/.steam`.
-- The build runs the pinned `lapraspbs` snapshot and downloads the client packages from Valve's CDN. Rebuilding later requires those package URLs to remain available.
-- The client is not updated automatically! I have to update `lapraspbs` URL/hash and client output hash in `packages/lapras-client.nix` to pick up new patches.

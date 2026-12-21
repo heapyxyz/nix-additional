@@ -4,6 +4,8 @@ This repo provides Microsoft SQL Server 2025 as a Nix package and a NixOS module
 
 It only works on `x86_64-linux`. The package is unfree, so you need to allow unfree packages.
 
+The module does not open the firewall for remote access. if you need it, add TCP port 1433 (for example, `networking.firewall.allowedTCPPorts = [ 1433 ];`). The default `Developer` edition is for development and testing. Check the Microsoft license before using another edition in production.
+
 ## Add the module
 
 Add this repo as a flake input:
@@ -82,8 +84,3 @@ nixpkgs.overlays = [ inputs.nix-additional.overlays.mssql-server ];
 ```
 
 The module links the package to `/opt/mssql`, so tools such as `/opt/mssql/bin/mssql-conf` work.
-
-## Notes
-
-- Open the firewall yourself if you need remote access. For example: `networking.firewall.allowedTCPPorts = [ 1433 ];`
-- The default `Developer` edition is for development and testing. Check the Microsoft license before using another edition in production.

@@ -52,8 +52,3 @@ Enable it when calling the package:
 ```nix
 (pkgs.mactahoe-icon-theme.override { withBold = true; })
 ```
-
-## Notes
-
-- Built from `vinceliuice/MacTahoe-icon-theme` with a pinned revision.
-- Unwanted theme inheritance is removed and icon caches are generated during install.
