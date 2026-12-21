@@ -7,6 +7,7 @@
   autoPatchelfHook,
   cacert,
   steam,
+  bubblewrap,
   writeShellScriptBin,
   coreutils,
   extraPkgs ? pkgs: [ ],
@@ -118,7 +119,13 @@ let
       ${coreutils}/bin/mkdir -p "$compatDir"
       ${compatToolLinks}
     ''}
-    exec ${steamRun}/bin/steam-run "$dataDir/launch_houndstrike.sh" "$@"
+    exec ${bubblewrap}/bin/bwrap \
+      --unshare-ipc \
+      --bind / / \
+      --dev-bind /dev /dev \
+      --tmpfs /dev/shm \
+      --die-with-parent \
+      ${steamRun}/bin/steam-run "$dataDir/launch_houndstrike.sh" "$@"
   '';
 in
 stdenvNoCC.mkDerivation {
