@@ -27,6 +27,7 @@ in
         lapras:
         lapras.override (prev: {
           extraPkgs = p: (cfg.extraPackages ++ lib.optionals (prev ? extraPkgs) (prev.extraPkgs p));
+          extraCompatPackages = (prev.extraCompatPackages or [ ]) ++ cfg.extraCompatPackages;
           extraLibraries =
             p:
             let
@@ -55,6 +56,22 @@ in
         ]
       '';
       description = "Additional packages to add to the Lapras client environment.";
+    };
+
+    extraCompatPackages = lib.mkOption {
+      type = lib.types.listOf lib.types.package;
+      default = [ ];
+      example = lib.literalExpression ''
+        with pkgs; [
+          proton-ge-bin
+        ]
+      '';
+      description = ''
+        Extra packages to be used as compatibility tools for the Lapras client.
+        Packages must have a `steamcompattool` output, such as `proton-ge-bin`.
+        They are added to `STEAM_EXTRA_COMPAT_TOOLS_PATHS` and linked into the
+        client's `compatibilitytools.d` directory.
+      '';
     };
   };
 

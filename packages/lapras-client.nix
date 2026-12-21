@@ -13,6 +13,7 @@
   extraLibraries ? pkgs: [ ],
   extraEnv ? { },
   extraProfile ? "",
+  extraCompatPackages ? [ ],
 }:
 let
   version = "2026-12-10";
@@ -69,14 +70,27 @@ let
     '';
   };
 
+  extraCompatPaths = lib.makeSearchPathOutput "steamcompattool" "" extraCompatPackages;
+
+  compatToolLinks = lib.concatMapStringsSep "\n" (
+    tool:
+    "${coreutils}/bin/ln -sfnT ${lib.escapeShellArg tool.steamcompattool} \"$compatDir\"/${
+      lib.escapeShellArg (tool.pname or (lib.getName tool))
+    }"
+  ) extraCompatPackages;
+
   steamRun =
     (steam.override {
       inherit
         extraPkgs
         extraLibraries
-        extraEnv
         extraProfile
         ;
+      extraEnv =
+        lib.optionalAttrs (extraCompatPackages != [ ]) {
+          STEAM_EXTRA_COMPAT_TOOLS_PATHS = extraCompatPaths;
+        }
+        // extraEnv;
     }).run;
 
   launcher = writeShellScriptBin "lapras-client" ''
@@ -96,6 +110,11 @@ let
       trap - EXIT
     fi
 
+    ${lib.optionalString (extraCompatPackages != [ ]) ''
+      compatDir="$dataDir/compatibilitytools.d"
+      ${coreutils}/bin/mkdir -p "$compatDir"
+      ${compatToolLinks}
+    ''}
     exec ${steamRun}/bin/steam-run "$dataDir/launch_houndstrike.sh" "$@"
   '';
 in

@@ -46,11 +46,12 @@ If you want to reset the client, delete that directory and run `lapras-client` a
 
 ## Options
 
-| Option          | Default                                              | Meaning                                                     |
-| --------------- | ---------------------------------------------------- | ----------------------------------------------------------- |
-| `enable`        | `false`                                              | Enable the Lapras client and required 32-bit support.       |
-| `package`       | `pkgs.callPackage ../packages/lapras-client.nix { }` | The Lapras client package to use.                           |
-| `extraPackages` | `[]`                                                 | Additional packages to add to the client's FHS environment. |
+| Option                | Default                                              | Meaning                                                                    |
+| --------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------- |
+| `enable`              | `false`                                              | Enable the Lapras client and required 32-bit support.                      |
+| `package`             | `pkgs.callPackage ../packages/lapras-client.nix { }` | The Lapras client package to use.                                          |
+| `extraPackages`       | `[]`                                                 | Additional packages to add to the client's FHS environment.                |
+| `extraCompatPackages` | `[]`                                                 | Compatibility tools with a `steamcompattool` output, e.g. `proton-ge-bin`. |
 
 ## Package
 
