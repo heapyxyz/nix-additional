@@ -86,11 +86,14 @@ let
         extraLibraries
         extraProfile
         ;
-      extraEnv =
-        lib.optionalAttrs (extraCompatPackages != [ ]) {
-          STEAM_EXTRA_COMPAT_TOOLS_PATHS = extraCompatPaths;
-        }
-        // extraEnv;
+      extraEnv = {
+        # use newer runtime libs before csgo's bundled ones
+        LD_PRELOAD = "/usr/lib32/libstdc++.so.6:/usr/lib32/libgcc_s.so.1";
+      }
+      // lib.optionalAttrs (extraCompatPackages != [ ]) {
+        STEAM_EXTRA_COMPAT_TOOLS_PATHS = extraCompatPaths;
+      }
+      // extraEnv;
     }).run;
 
   launcher = writeShellScriptBin "lapras-client" ''
