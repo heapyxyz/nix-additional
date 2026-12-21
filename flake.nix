@@ -26,6 +26,7 @@
         default = import ./modules;
         lapras-client = import ./modules/lapras-client.nix;
         mssql-server = import ./modules/mssql-server.nix;
+        zyme = import ./modules/zyme.nix;
       };
 
       overlays = {
@@ -53,6 +54,9 @@
         };
         mssql-server = final: prev: {
           mssql-server = final.callPackage ./packages/mssql-server.nix { };
+        };
+        zyme = final: prev: {
+          zyme = final.callPackage ./packages/zyme.nix { };
         };
       };
     };

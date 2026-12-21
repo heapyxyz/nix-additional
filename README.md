@@ -34,6 +34,12 @@ Microsoft SQL Server 2025 for Linux.
 
 See [docs/mssql-server.md](docs/mssql-server.md) for setup and options.
 
+### `zyme`
+
+Nix package and NixOS module for custom old Steam client (for CS:OG, a CS:GO/Steam revival project).
+
+See [docs/zyme.md](docs/zyme.md) for setup and options.
+
 ## Flake outputs
 
 - `packages.x86_64-linux.apple-cursor`
@@ -41,11 +47,14 @@ See [docs/mssql-server.md](docs/mssql-server.md) for setup and options.
 - `packages.x86_64-linux.lapras-client`
 - `packages.x86_64-linux.mactahoe-icon-theme`
 - `packages.x86_64-linux.mssql-server`
+- `packages.x86_64-linux.zyme`
 - `nixosModules.default`
 - `nixosModules.lapras-client`
 - `nixosModules.mssql-server`
+- `nixosModules.zyme`
 - `overlays.apple-cursor`
 - `overlays.blur-my-shell`
 - `overlays.lapras-client`
 - `overlays.mactahoe-icon-theme`
 - `overlays.mssql-server`
+- `overlays.zyme`
