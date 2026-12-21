@@ -129,11 +129,24 @@ stdenvNoCC.mkDerivation {
   installPhase = ''
     runHook preInstall
     install -Dm755 ${launcher}/bin/lapras-client "$out/bin/lapras-client"
+    install -Dm644 ${../assets/lapras-client-icon.png} "$out/share/icons/hicolor/256x256/apps/lapras-client.png"
+    mkdir -p "$out/share/applications"
+    cat > "$out/share/applications/lapras-client.desktop" <<'EOF'
+    [Desktop Entry]
+    Type=Application
+    Name=Lapras Client
+    Comment=Custom Steam client for Houndstrike
+    Exec=lapras-client %U
+    Icon=lapras-client
+    Terminal=false
+    Categories=Network;Game;
+    StartupNotify=true
+    EOF
     runHook postInstall
   '';
 
   meta = {
-    description = "Custom Steam client revival (Lapras / Houndstrike)";
+    description = "Custom Steam client for Houndstrike, a CS:GO/Steam revival project";
     homepage = "https://houndstrike.net";
     license = lib.licenses.unfreeRedistributable;
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
