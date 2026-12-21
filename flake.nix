@@ -24,6 +24,7 @@
 
       nixosModules = {
         default = import ./modules;
+        lapras-client = import ./modules/lapras-client.nix;
         mssql-server = import ./modules/mssql-server.nix;
       };
 
@@ -47,6 +48,9 @@
               blur-my-shell = package;
             };
           };
+        lapras-client = final: prev: {
+          lapras-client = final.callPackage ./packages/lapras-client.nix { };
+        };
         mssql-server = final: prev: {
           mssql-server = final.callPackage ./packages/mssql-server.nix { };
         };

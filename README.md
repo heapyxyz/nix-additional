@@ -16,6 +16,12 @@ GNOME extension that adds a blur look different parts of the GNOME Shell.
 
 See [docs/blur-my-shell.md](docs/blur-my-shell.md) for setup.
 
+### `lapras-client`
+
+Nix package and NixOS module for the Lapras (Houndstrike) old-Steam revival client.
+
+See [docs/lapras-client.md](docs/lapras-client.md) for setup and options.
+
 ### `mactahoe-icon-theme`
 
 MacOS Tahoe icon theme for Linux.
@@ -32,11 +38,14 @@ See [docs/mssql-server.md](docs/mssql-server.md) for setup and options.
 
 - `packages.x86_64-linux.apple-cursor`
 - `packages.x86_64-linux.blur-my-shell`
+- `packages.x86_64-linux.lapras-client`
 - `packages.x86_64-linux.mactahoe-icon-theme`
 - `packages.x86_64-linux.mssql-server`
 - `nixosModules.default`
+- `nixosModules.lapras-client`
 - `nixosModules.mssql-server`
 - `overlays.apple-cursor`
 - `overlays.blur-my-shell`
+- `overlays.lapras-client`
 - `overlays.mactahoe-icon-theme`
 - `overlays.mssql-server`
