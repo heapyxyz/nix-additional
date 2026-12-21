@@ -141,6 +141,7 @@ stdenvNoCC.mkDerivation {
     Terminal=false
     Categories=Network;Game;
     StartupNotify=true
+    StartupWMClass=Steam
     EOF
     runHook postInstall
   '';
