@@ -18,7 +18,7 @@ See [docs/blur-my-shell.md](docs/blur-my-shell.md) for setup.
 
 ### `lapras-client`
 
-Nix package and NixOS module for the Lapras (Houndstrike) old-Steam revival client.
+Nix package and NixOS module for custom old Steam client (for Houndstrike, a CS:GO/Steam revival project).
 
 See [docs/lapras-client.md](docs/lapras-client.md) for setup and options.
 
