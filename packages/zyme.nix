@@ -67,6 +67,19 @@ let
       ${coreutils}/bin/chmod u+w "$dataDir/zyme"
     fi
 
+    # patch WM_CLASS so desktop environments distinguish Zyme, Lapras Client and Steam
+    # this should allow running all 3 at the same time without any issues
+    so="$dataDir/zyme-data/client/ubuntu12_32/vgui2_s.so"
+    if [ -f "$so" ] && [ "$(${coreutils}/bin/dd if="$so" bs=1 skip=2144824 count=4 status=none)" != "Zyme" ]; then
+      if [ "$(${coreutils}/bin/sha256sum "$so" | ${coreutils}/bin/cut -d' ' -f1)" = "b145138a1b7d5794e1665ccdd24ce022a487a4c5227b35c36b5384f65762ddb6" ]; then
+        if ! printf 'Zyme\000\000' | ${coreutils}/bin/dd of="$so" bs=1 seek=2144824 conv=notrunc status=none 2>/dev/null; then
+          echo "zyme: failed to patch window class" >&2
+        fi
+      else
+        echo "zyme: unrecognized vgui2_s.so, leaving window class unchanged" >&2
+      fi
+    fi
+
     exec ${steamRun}/bin/steam-run "$dataDir/zyme" "$@"
   '';
 in
@@ -94,7 +107,7 @@ stdenvNoCC.mkDerivation {
     Terminal=false
     Categories=Game;
     StartupNotify=true
-    StartupWMClass=Steam
+    StartupWMClass=Zyme
     EOF
     runHook postInstall
   '';

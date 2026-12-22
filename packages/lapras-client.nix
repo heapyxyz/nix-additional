@@ -114,6 +114,19 @@ let
       trap - EXIT
     fi
 
+    # patch WM_CLASS so desktop environments distinguish Zyme, Lapras Client and Steam
+    # this should allow running all 3 at the same time without any issues
+    so="$dataDir/ubuntu12_32/vgui2_s.so"
+    if [ -f "$so" ] && [ "$(${coreutils}/bin/dd if="$so" bs=1 skip=2144824 count=5 status=none)" != "Hound" ]; then
+      if [ "$(${coreutils}/bin/sha256sum "$so" | ${coreutils}/bin/cut -d' ' -f1)" = "b145138a1b7d5794e1665ccdd24ce022a487a4c5227b35c36b5384f65762ddb6" ]; then
+        if ! printf 'Hound\000' | ${coreutils}/bin/dd of="$so" bs=1 seek=2144824 conv=notrunc status=none 2>/dev/null; then
+          echo "lapras-client: failed to patch window class" >&2
+        fi
+      else
+        echo "lapras-client: unrecognized vgui2_s.so, leaving window class unchanged" >&2
+      fi
+    fi
+
     ${lib.optionalString (extraCompatPackages != [ ]) ''
       compatDir="$dataDir/compatibilitytools.d"
       ${coreutils}/bin/mkdir -p "$compatDir"
@@ -151,7 +164,7 @@ stdenvNoCC.mkDerivation {
     Terminal=false
     Categories=Network;Game;
     StartupNotify=true
-    StartupWMClass=Steam
+    StartupWMClass=Hound
     EOF
     runHook postInstall
   '';
