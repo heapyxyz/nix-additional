@@ -132,6 +132,11 @@ let
       ${coreutils}/bin/mkdir -p "$compatDir"
       ${compatToolLinks}
     ''}
+
+    # use different IPC ports than Steam's fixed ones to avoid crashes
+    export Steam3Master="127.0.0.1:61000"
+    export SteamClientService="127.0.0.1:61001"
+
     exec ${bubblewrap}/bin/bwrap \
       --unshare-ipc \
       --bind / / \
