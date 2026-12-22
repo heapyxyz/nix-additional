@@ -153,7 +153,7 @@ stdenvNoCC.mkDerivation {
   '';
 
   meta = {
-    description = "Microsoft SQL Server 2025 database engine";
+    description = "Microsoft SQL Server 2025 for Linux";
     homepage = "https://www.microsoft.com/en-us/sql-server";
     license = lib.licenses.unfree;
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];

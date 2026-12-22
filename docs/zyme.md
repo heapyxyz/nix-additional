@@ -40,8 +40,6 @@ On first start the launcher copies the pinned Zyme launcher from the read-only N
 ${XDG_DATA_HOME:-$HOME/.local/share}/zyme
 ```
 
-It then starts the launcher, which downloads and patches the Steam client into `${XDG_DATA_HOME:-$HOME/.local/share}/zyme/zyme-data`. This needs network access and takes a while. Later starts reuse the same directory, and `zyme update` and `zyme repair` work as upstream intended.
-
 If you want to reset the client, delete the `zyme` directory and run `zyme` again.
 
 ## Options

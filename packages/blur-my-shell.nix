@@ -4,7 +4,7 @@ gnomeExtensions.buildShellExtension {
   uuid = "blur-my-shell@aunetx";
   name = "Blur my Shell";
   pname = "blur-my-shell";
-  description = "Adds blur to GNOME Shell: the top panel, the dash and overview, menus and notifications, the lock screen, and the windows of your applications.";
+  description = "Adds a blur look to different parts of GNOME Shell, including the top panel, dash and overview";
   link = "https://extensions.gnome.org/extension/3193/blur-my-shell/";
   version = "80";
   sha256 = "124208xay2jqymnij2m66574hqfzw98jkrazjgwi8mkjw284gb05";

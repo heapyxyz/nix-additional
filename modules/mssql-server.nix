@@ -71,7 +71,7 @@ in
       description = ''
         SQL Server edition or a 25-character product key. Accepted edition
         names include Evaluation, Express, Developer, StandardDeveloper,
-        Standard, EnterpriseDeveloper, Enterprise, and EnterpriseCore.
+        Standard, EnterpriseDeveloper, Enterprise and EnterpriseCore.
       '';
     };
 

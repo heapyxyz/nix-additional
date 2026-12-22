@@ -40,8 +40,6 @@ On first start the launcher copies the client from the read-only Nix store into:
 ${XDG_DATA_HOME:-$HOME/.local/share}/lapras-client
 ```
 
-The upstream `launch_houndstrike.sh` then unpacks the bundled Steam Runtime into that directory and starts the client. The copy is kept writable because the old client stores its runtime pins and games inside its own root. Expect roughly 1.6 GB of disk usage after the first start (the Nix store also keeps the ~670 MB packed build output).
-
 If you want to reset the client, delete that directory and run `lapras-client` again.
 
 ## Options

@@ -2,9 +2,9 @@
 
 This repo provides Microsoft SQL Server 2025 as a Nix package and a NixOS module.
 
-It only works on `x86_64-linux`. The package is unfree, so you need to allow unfree packages.
+The module does not open the firewall for remote access. if you need it, add TCP port 1433 (for example `networking.firewall.allowedTCPPorts = [ 1433 ];`). The default `Developer` edition is for development and testing. Check the Microsoft license before using another edition in production.
 
-The module does not open the firewall for remote access. if you need it, add TCP port 1433 (for example, `networking.firewall.allowedTCPPorts = [ 1433 ];`). The default `Developer` edition is for development and testing. Check the Microsoft license before using another edition in production.
+It only works on `x86_64-linux`. The package is unfree, so you need to allow unfree packages.
 
 ## Add the module
 
@@ -35,18 +35,15 @@ Then enable the module in your NixOS configuration:
 
 ## First start
 
-The module creates the `mssql` user and the data directories. On the first boot, it also sets up the database automatically.
+The module creates the `mssql` user and the data directories. On the first boot, it also sets up the database automatically. Create the SA password file before the first boot.
 
-Create the SA password file before the first boot:
+The password must follow the SQL Server rules:
 
-```bash
-sudo install -d -m 700 /var/lib/secrets
-sudo sh -c 'umask 077; printf "%s\n" "ChangeMe!12345" > /var/lib/secrets/mssql-sa'
-```
-
-The file must be readable by root and must not be stored in the Nix store. Keep it out of Git.
-
-The password must follow the SQL Server rules: at least 8 characters and at least three of these four groups: uppercase letters, lowercase letters, digits, and symbols.
+- at least 8 characters
+- at least three of these four groups:
+  - uppercase letters
+  - lowercase letters
+  - digits and symbols
 
 After setup, the module starts `mssql-server.service`. You can check it with:
 
