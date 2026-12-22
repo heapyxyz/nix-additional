@@ -24,6 +24,7 @@
 
       nixosModules = {
         default = import ./modules;
+        hp-charge-limit-rs = import ./modules/hp-charge-limit-rs.nix;
         lapras-client = import ./modules/lapras-client.nix;
         mssql-server = import ./modules/mssql-server.nix;
         zyme = import ./modules/zyme.nix;
@@ -49,6 +50,9 @@
               blur-my-shell = package;
             };
           };
+        hp-charge-limit-rs = final: prev: {
+          hp-charge-limit-rs = final.callPackage ./packages/hp-charge-limit-rs.nix { };
+        };
         lapras-client = final: prev: {
           lapras-client = final.callPackage ./packages/lapras-client.nix { };
         };

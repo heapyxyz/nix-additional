@@ -16,6 +16,12 @@ GNOME extension that adds a blur look different parts of the GNOME Shell.
 
 See [docs/blur-my-shell.md](docs/blur-my-shell.md) for setup.
 
+### `hp-charge-limit-rs`
+
+HP laptop battery charge limiter.
+
+See [docs/hp-charge-limit-rs.md](docs/hp-charge-limit-rs.md) for setup and options.
+
 ### `lapras-client`
 
 Nix package and NixOS module for custom old Steam client (for Houndstrike, a CS:GO/Steam revival project).
@@ -44,16 +50,19 @@ See [docs/zyme.md](docs/zyme.md) for setup and options.
 
 - `packages.x86_64-linux.apple-cursor`
 - `packages.x86_64-linux.blur-my-shell`
+- `packages.x86_64-linux.hp-charge-limit-rs`
 - `packages.x86_64-linux.lapras-client`
 - `packages.x86_64-linux.mactahoe-icon-theme`
 - `packages.x86_64-linux.mssql-server`
 - `packages.x86_64-linux.zyme`
 - `nixosModules.default`
+- `nixosModules.hp-charge-limit-rs`
 - `nixosModules.lapras-client`
 - `nixosModules.mssql-server`
 - `nixosModules.zyme`
 - `overlays.apple-cursor`
 - `overlays.blur-my-shell`
+- `overlays.hp-charge-limit-rs`
 - `overlays.lapras-client`
 - `overlays.mactahoe-icon-theme`
 - `overlays.mssql-server`
