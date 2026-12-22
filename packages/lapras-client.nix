@@ -17,7 +17,7 @@
   extraCompatPackages ? [ ],
 }:
 let
-  version = "2026-12-10";
+  version = "2026-12-22";
 
   lapraspbs = stdenvNoCC.mkDerivation {
     pname = "lapraspbs";
@@ -25,7 +25,7 @@ let
 
     src = fetchurl {
       url = "https://poke.houndstrike.net/installer/linux";
-      hash = "sha256-2xnCtor+3/9ILHPpWjXn1H9f8tiOQKEAN0qsDvsqQaM=";
+      hash = "sha256-PE1+gBCaHeotssmMgDy1f5OlaxAgZp3KyoXG9ey728Q=";
     };
 
     nativeBuildInputs = [ autoPatchelfHook ];
@@ -57,7 +57,7 @@ let
 
     outputHashMode = "recursive";
     outputHashAlgo = "sha256";
-    outputHash = "sha256-n9ggb/7oRl+SG7p4JvMzkqMJy7xfQTHdkJ4wtbJ7ovk=";
+    outputHash = "sha256-kEilK50RyKkdS96y0nnOhuTOTtIOtMHTX2EH8jMPIfM=";
 
     dontFixup = true;
 
