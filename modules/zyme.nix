@@ -28,6 +28,7 @@ in
         zyme.override (prev: {
           extraPkgs = p: (cfg.extraPackages ++ lib.optionals (prev ? extraPkgs) (prev.extraPkgs p));
           extraCompatPackages = (prev.extraCompatPackages or [ ]) ++ cfg.extraCompatPackages;
+          extraEnv = (prev.extraEnv or { }) // cfg.extraEnv;
           extraLibraries =
             p:
             let
@@ -71,6 +72,17 @@ in
         Packages must have a `steamcompattool` output, such as `proton-ge-bin`.
         They are added to `STEAM_EXTRA_COMPAT_TOOLS_PATHS`.
       '';
+    };
+
+    extraEnv = lib.mkOption {
+      type = lib.types.attrsOf (lib.types.either lib.types.str lib.types.bool);
+      default = { };
+      example = lib.literalExpression ''
+        {
+          MANGOHUD = "1";
+        }
+      '';
+      description = "Environment variables passed to the Zyme client.";
     };
   };
 
