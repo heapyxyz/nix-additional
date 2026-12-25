@@ -40,6 +40,12 @@ Microsoft SQL Server 2025 for Linux.
 
 See [docs/mssql-server.md](docs/mssql-server.md) for setup and options.
 
+### `ryzenadj`
+
+RyzenAdj power limit profiles for AMD Ryzen laptops.
+
+See [docs/ryzenadj.md](docs/ryzenadj.md) for setup and options.
+
 ### `zyme`
 
 Nix package and NixOS module for custom old Steam client (for CS:OG, a CS:GO/Steam revival project).
@@ -59,6 +65,7 @@ See [docs/zyme.md](docs/zyme.md) for setup and options.
 - `nixosModules.hp-charge-limit-rs`
 - `nixosModules.lapras-client`
 - `nixosModules.mssql-server`
+- `nixosModules.ryzenadj`
 - `nixosModules.zyme`
 - `overlays.apple-cursor`
 - `overlays.blur-my-shell`

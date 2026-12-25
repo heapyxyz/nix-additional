@@ -27,6 +27,7 @@
         hp-charge-limit-rs = import ./modules/hp-charge-limit-rs.nix;
         lapras-client = import ./modules/lapras-client.nix;
         mssql-server = import ./modules/mssql-server.nix;
+        ryzenadj = import ./modules/ryzenadj.nix;
         zyme = import ./modules/zyme.nix;
       };
 
