@@ -26,7 +26,11 @@ Then enable the module in your NixOS configuration:
 
   nixpkgs.config.allowUnfree = true;
 
-  programs.lapras-client.enable = true;
+  programs.lapras-client = {
+    enable = true;
+    extraPackages = [ ];
+    extraCompatPackages = [ ];
+  };
 }
 ```
 

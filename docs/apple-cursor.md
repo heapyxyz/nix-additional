@@ -1,6 +1,8 @@
 # `apple-cursor`
 
-This repo provides a macOS cursor theme that works on GNOME 51. GNOME 51 draws cursors from `cursors_scalable/` which the nixpkgs package does not ship. The theme is installed as `macOS`. Select it with GNOME Tweaks or `org.gnome.desktop.interface cursor-theme = "macOS";`.
+This repo provides [`apple-cursor`](https://github.com/Neutrovertido/macOS-monterey-cursor) as a Nix package that works on GNOME 51.
+
+GNOME 51 draws cursors from `cursors_scalable/` which the nixpkgs package does not ship. The theme is installed as `macOS`. Select it with GNOME Tweaks or `org.gnome.desktop.interface cursor-theme = "macOS";`.
 
 ## Add the overlay
 

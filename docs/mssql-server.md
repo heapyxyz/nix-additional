@@ -29,6 +29,8 @@ Then enable the module in your NixOS configuration:
   services.mssql-server = {
     enable = true;
     saPasswordFile = "/var/lib/secrets/mssql-sa";
+    edition = "Developer";
+    port = 1433;
   };
 }
 ```
@@ -56,12 +58,13 @@ The first start can take a few minutes.
 
 ## Options
 
-| Option           | Default       | Meaning                                                   |
-| ---------------- | ------------- | --------------------------------------------------------- |
-| `enable`         | `false`       | Start SQL Server.                                         |
-| `saPasswordFile` | `null`        | Path to the SA password file. Needed for the first start. |
-| `edition`        | `"Developer"` | SQL Server edition or a 25-character product key.         |
-| `port`           | `1433`        | TCP port for SQL Server.                                  |
+| Option           | Default                                             | Meaning                                                   |
+| ---------------- | --------------------------------------------------- | --------------------------------------------------------- |
+| `enable`         | `false`                                             | Start SQL Server.                                         |
+| `package`        | `pkgs.callPackage ../packages/mssql-server.nix { }` | The Microsoft SQL Server package to use.                  |
+| `saPasswordFile` | `null`                                              | Path to the SA password file. Needed for the first start. |
+| `edition`        | `"Developer"`                                       | SQL Server edition or a 25-character product key.         |
+| `port`           | `1433`                                              | TCP port for SQL Server.                                  |
 
 If `saPasswordFile` is `null`, the automatic setup is skipped. You must then initialize SQL Server yourself.
 

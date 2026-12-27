@@ -26,7 +26,12 @@ Then enable the module in your NixOS configuration:
 
   nixpkgs.config.allowUnfree = true;
 
-  programs.zyme.enable = true;
+  programs.zyme = {
+    enable = true;
+    extraPackages = [ ];
+    extraCompatPackages = [ ];
+    extraEnv = { };
+  };
 }
 ```
 
@@ -50,6 +55,7 @@ If you want to reset the client, delete the `zyme` directory and run `zyme` agai
 | `package`             | `pkgs.callPackage ../packages/zyme.nix { }` | The Zyme client package to use.                                            |
 | `extraPackages`       | `[]`                                        | Additional packages to add to the client's FHS environment.                |
 | `extraCompatPackages` | `[]`                                        | Compatibility tools with a `steamcompattool` output, e.g. `proton-ge-bin`. |
+| `extraEnv`            | `{ }`                                       | Environment variables passed to the Zyme client.                           |
 
 ## Package
 

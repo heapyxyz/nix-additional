@@ -1,6 +1,8 @@
 # `blur-my-shell`
 
-This repo provides the Blur my Shell GNOME Shell extension, newer than the version currently in nixpkgs. If the extension shows an error after updating, restart the GNOME session.
+This repo provides [`gnomeExtensions.blur-my-shell`](https://github.com/aunetx/blur-my-shell) as a Nix package, newer than the version currently in nixpkgs.
+
+If the extension shows an error after updating, restart the GNOME session.
 
 ## Add the overlay
 

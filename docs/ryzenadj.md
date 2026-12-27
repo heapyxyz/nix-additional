@@ -1,8 +1,8 @@
 # `ryzenadj`
 
-This repo provides a NixOS module for applying [RyzenAdj](https://github.com/FlyGoat/RyzenAdj) power limit profiles on AMD Ryzen laptops. It applies one profile on AC power and another on battery and reapplies them after suspend/resume.
+This repo provides [RyzenAdj](https://github.com/FlyGoat/RyzenAdj) as a NixOS module.
 
-It enables the `ryzen_smu` kernel driver and installs `ryzenadj` so you can inspect the current limits with `sudo ryzenadj -i`.
+It applies one profile on AC power and another on battery and reapplies them after suspend/resume.
 
 ## Add the module
 
@@ -22,7 +22,23 @@ Then enable the module in your NixOS configuration:
 {
   imports = [ inputs.nix-additional.nixosModules.ryzenadj ];
 
-  services.ryzenadj.enable = true;
+  services.ryzenadj = {
+    enable = true;
+    ac = {
+      fastLimit = 25000;
+      slowLimit = 15000;
+      tctlTemp = 90;
+      apuSkinTemp = 48;
+      skinTempLimit = null;
+    };
+    battery = {
+      fastLimit = 18000;
+      slowLimit = 12000;
+      tctlTemp = 85;
+      apuSkinTemp = 45;
+      skinTempLimit = 10000;
+    };
+  };
 }
 ```
 

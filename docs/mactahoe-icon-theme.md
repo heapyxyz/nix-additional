@@ -1,6 +1,8 @@
 # `mactahoe-icon-theme`
 
-This repo provides the macOS Tahoe icon theme for Linux. It installs the `MacTahoe`, `MacTahoe-dark` and `MacTahoe-light` themes.
+This repo provides the [`MacTahoe-icon-theme`](https://github.com/vinceliuice/MacTahoe-icon-theme) as a Nix package.
+
+It installs the `MacTahoe`, `MacTahoe-dark` and `MacTahoe-light` themes.
 
 ## Add the overlay
 
