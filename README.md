@@ -4,53 +4,16 @@ This repository contains Nix packages and NixOS modules.
 
 ## Packages and modules
 
-### `apple-cursor`
-
-MacOS cursor theme that works on GNOME 51.
-
-See [docs/apple-cursor.md](docs/apple-cursor.md) for setup.
-
-### `blur-my-shell`
-
-GNOME extension that adds a blur look different parts of the GNOME Shell.
-
-See [docs/blur-my-shell.md](docs/blur-my-shell.md) for setup.
-
-### `hp-charge-limit-rs`
-
-HP laptop battery charge limiter.
-
-See [docs/hp-charge-limit-rs.md](docs/hp-charge-limit-rs.md) for setup and options.
-
-### `lapras-client`
-
-Nix package and NixOS module for custom old Steam client (for Houndstrike, a CS:GO/Steam revival project).
-
-See [docs/lapras-client.md](docs/lapras-client.md) for setup and options.
-
-### `mactahoe-icon-theme`
-
-MacOS Tahoe icon theme for Linux.
-
-See [docs/mactahoe-icon-theme.md](docs/mactahoe-icon-theme.md) for setup.
-
-### `mssql-server`
-
-Microsoft SQL Server 2025 for Linux.
-
-See [docs/mssql-server.md](docs/mssql-server.md) for setup and options.
-
-### `ryzenadj`
-
-RyzenAdj power limit profiles for AMD Ryzen laptops.
-
-See [docs/ryzenadj.md](docs/ryzenadj.md) for setup and options.
-
-### `zyme`
-
-Nix package and NixOS module for custom old Steam client (for CS:OG, a CS:GO/Steam revival project).
-
-See [docs/zyme.md](docs/zyme.md) for setup and options.
+| Name                                                 | Description                                                                                                  |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| [`apple-cursor`](docs/apple-cursor.md)               | Nix package for the macOS cursor theme that works on GNOME 51.                                               |
+| [`blur-my-shell`](docs/blur-my-shell.md)             | Nix package for the GNOME extension blur-my-shell, newer than the version in nixpkgs.                        |
+| [`hp-charge-limit-rs`](docs/hp-charge-limit-rs.md)   | Nix package and NixOS module for the HP laptop battery charge limiter.                                       |
+| [`lapras-client`](docs/lapras-client.md)             | Nix package and NixOS module for a custom old Steam client (for Houndstrike, a CS:GO/Steam revival project). |
+| [`mactahoe-icon-theme`](docs/mactahoe-icon-theme.md) | Nix package for the MacTahoe icon theme.                                                                     |
+| [`mssql-server`](docs/mssql-server.md)               | Nix package and NixOS module for Microsoft SQL Server 2025.                                                  |
+| [`ryzenadj`](docs/ryzenadj.md)                       | NixOS module for RyzenAdj power limit profiles on AC power and battery.                                      |
+| [`zyme`](docs/zyme.md)                               | Nix package and NixOS module for a custom old Steam client (for CS:OG, a CS:GO/Steam revival project).       |
 
 ## Flake outputs
 
