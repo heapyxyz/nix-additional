@@ -3,7 +3,7 @@ name: Update lapras-client
 on:
   workflow_dispatch: # allow manual triggering
   schedule:
-    - cron: '0 0 * * 0' # run daily at 00:00
+    - cron: '0 0 * * *' # run daily at 00:00
 
 permissions:
   contents: write
@@ -23,15 +23,14 @@ jobs:
       - name: Update lapras-client
         shell: bash
         run: |
-          set -euo pipefail
-
           file=packages/lapras-client.nix
           url=https://poke.houndstrike.net/installer/linux
 
-          new_hash=$(nix store prefetch-file --json --hash-type sha256 "$url" | jq -r .hash)
+          new_hash=$(nix store prefetch-file --json --hash-type sha256 "$url" | jq -r .hash) || exit 1
           current_hash=$(sed -n 's/^ *hash = "\(sha256-[^"]*\)";/\1/p' "$file")
 
           if [ "$new_hash" = "$current_hash" ]; then
+            printf 'lapras-client is up to date\n'
             exit 0
           fi
 
@@ -46,7 +45,7 @@ jobs:
             fi
 
             sed -i -E "s|^( *outputHash = \").*(\";)|\1$new_output_hash\2|" "$file"
-            nix build .#lapras-client --no-link
+            nix build .#lapras-client --no-link || exit 1
           fi
 
       - name: Create pull request
